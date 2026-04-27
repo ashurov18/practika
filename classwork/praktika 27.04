@@ -1,0 +1,49 @@
+namespace ConsoleApp1
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            получение путей к папкам
+
+             абсолютный путь
+
+            относительный путь
+
+            "datasert/.txt"
+
+            string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+            string filePath = Path.Combine(folderPath, "example.txt");
+            //Console.WriteLine(folderPath);
+            Console.WriteLine(filePath);
+            if (File.Exists(filePath))
+            {
+                Console.WriteLine("Файл существует на компютере");
+            }
+            else
+            {
+                Console.WriteLine("не существует указанного файла");
+                File.Create(filePath).Close();
+                Console.WriteLine("Файл создан");
+            }
+            string folderPath1 = Path.Combine(folderPath, "Test");
+            string filePath1 = Path.Combine(folderPath1, "example.txt");
+
+            string folderPath1Check = Path.GetDirectoryName(filePath1);
+            string fileNameCheck = Path.GetFileName(filePath1);
+            string fileExtCheck = Path.GetExtension(filePath1);
+
+            if (!Directory.Exists(folderPath1))
+            {
+                Directory.CreateDirectory(folderPath1);
+            }
+
+            if (!Directory.Exists(filePath))
+            {
+                File.Create(filePath).Close();
+            }
+
+            File.WriteAllText(filePath1, "Heyyyyyyyyyyyyy");
+        }
+    }
+}
